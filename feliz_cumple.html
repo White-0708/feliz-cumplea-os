@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Instrument+Serif:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --text-primary: #f5f5f4;
+            --text-secondary: #a8a29e;
+            --text-tertiary: #78716c;
+            --accent-gold: #d4a853;
+            --accent-gold-light: #e8c97a;
+            --accent-gold-dim: rgba(212, 168, 83, 0.15);
+            --accent-warm: #c2956a;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-gold) var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-gold); border-radius: 3px; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* ====== FONDO ANIMADO ====== */
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-glow .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.08;
+            animation: floatOrb 20s ease-in-out infinite;
+        }
+
+        .bg-glow .orb:nth-child(1) {
+            width: 600px; height: 600px;
+            background: var(--accent-gold);
+            top: -10%; left: -10%;
+            animation-delay: 0s;
+        }
+
+        .bg-glow .orb:nth-child(2) {
+            width: 500px; height: 500px;
+            background: var(--accent-warm);
+            bottom: -15%; right: -10%;
+            animation-delay: -7s;
+            animation-duration: 25s;
+        }
+
+        .bg-glow .orb:nth-child(3) {
+            width: 400px; height: 400px;
+            background: #8b6914;
+            top: 40%; left: 50%;
+            animation-delay: -14s;
+            animation-duration: 30s;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(60px, -40px) scale(1.1); }
+            50% { transform: translate(-30px, 60px) scale(0.95); }
+            75% { transform: translate(40px, 30px) scale(1.05); }
+        }
+
+        /* ====== PARTÍCULAS ====== */
+        .particles-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ====== CONTENIDO PRINCIPAL ====== */
+        .content {
+            position: relative;
+            z-index: 10;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 80px 24px 120px;
+        }
+
+        /* ====== SECCIÓN HERO ====== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border: 1px solid rgba(212, 168, 83, 0.25);
+            border-radius: 100px;
+            background: var(--accent-gold-dim);
+            backdrop-filter: blur(12px);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent-gold-light);
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeSlideUp 1s ease-out 0.3s forwards;
+        }
+
+        .hero-badge .dot {
+            width: 6px; height: 6px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.7); }
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 8vw, 5.5rem);
+            font-weight: 500;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeSlideUp 1.2s ease-out 0.6s forwards;
+        }
+
+        .hero-title .line-italic {
+            font-style: italic;
+            color: var(--accent-gold);
+            display: block;
+            font-weight: 400;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: var(--text-secondary);
+            max-width: 420px;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeSlideUp 1s ease-out 0.9s forwards;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            animation: fadeSlideUp 1s ease-out 1.5s forwards;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--accent-gold), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; transform: scaleY(0.6); transform-origin: top; }
+            50% { opacity: 1; transform: scaleY(1); }
+        }
+
+        /* ====== SEPARADOR ====== */
+        .separator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 60px 0;
+        }
+
+        .separator .line {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(212, 168, 83, 0.3), transparent);
+        }
+
+        .separator .diamond {
+            width: 6px; height: 6px;
+            background: var(--accent-gold);
+            transform: rotate(45deg);
+            opacity: 0.5;
+        }
+
+        /* ====== BLOQUES DE TEXTO ====== */
+        .text-block {
+            margin-bottom: 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .text-block.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .text-block p {
+            font-size: 1.05rem;
+            font-weight: 300;
+            line-height: 2;
+            color: var(--text-secondary);
+            margin-bottom: 1.8rem;
+        }
+
+        .text-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .text-block p.highlight {
+            color: var(--text-primary);
+            font-weight: 400;
+            font-size: 1.15rem;
+        }
+
+        .text-block p.muted {
+            color: var(--text-tertiary);
+            font-size: 0.95rem;
+        }
+
+        .text-block p.accent {
+            color: var(--accent-gold-light);
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+        }
+
+        .text-block .list-stanzas {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.8rem;
+        }
+
+        .text-block .list-stanzas li {
+            font-size: 1.05rem;
+            font-weight: 300;
+            line-height: 2;
+            color: var(--text-secondary);
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .text-block .list-stanzas li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            opacity: 0.5;
+        }
+
+        /* ====== SECCIÓN CUMPLEAÑOS DESTACADA ====== */
+        .birthday-highlight {
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .birthday-highlight::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, var(--accent-gold-dim) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .birthday-main-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 500;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .birthday-emoji {
+            font-size: 3rem;
+            display: block;
+            margin-top: 20px;
+            animation: gentleFloat 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* ====== CITA FINAL ====== */
+        .final-quote {
+            text-align: center;
+            padding: 40px 20px 80px;
+        }
+
+        .final-quote blockquote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            line-height: 2;
+            color: var(--text-secondary);
+            position: relative;
+            padding: 0 20px;
+        }
+
+        .final-quote blockquote::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 0;
+            font-size: 4rem;
+            color: var(--accent-gold);
+            opacity: 0.2;
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+        }
+
+        .final-closing {
+            text-align: center;
+            padding: 20px 20px 100px;
+        }
+
+        .final-closing p {
+            font-size: 1rem;
+            font-weight: 300;
+            color: var(--text-tertiary);
+            line-height: 2;
+        }
+
+        .final-closing .spark {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            display: inline-block;
+            animation: gentleFloat 3s ease-in-out infinite;
+        }
+
+        /* ====== FOOTER ====== */
+        .footer-line {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(212, 168, 83, 0.15), transparent);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 24px;
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            letter-spacing: 0.05em;
+        }
+
+        footer .heart {
+            color: var(--accent-gold);
+            display: inline-block;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.2); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+        }
+
+        /* ====== CONFETI ====== */
+        .confetti-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            top: -10px;
+            opacity: 0;
+        }
+
+        /* ====== ANIMACIONES GENERALES ====== */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ====== BOTÓN REPRODUCIR ====== */
+        .replay-btn {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 200;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid rgba(212, 168, 83, 0.25);
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(12px);
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 4s forwards;
+        }
+
+        .replay-btn:hover {
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+            transform: scale(1.1);
+            border-color: var(--accent-gold);
+        }
+
+        .replay-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* ====== TOAST ====== */
+        .toast {
+            position: fixed;
+            bottom: 90px;
+            right: 28px;
+            z-index: 200;
+            padding: 10px 20px;
+            border-radius: 8px;
+            background: rgba(20, 20, 20, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 168, 83, 0.15);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 400;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s ease;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 768px) {
+            .content {
+                padding: 60px 20px 100px;
+            }
+
+            .hero {
+                min-height: 90vh;
+            }
+
+            .text-block p {
+                font-size: 1rem;
+                line-height: 1.9;
+            }
+
+            .separator .line {
+                width: 40px;
+            }
+
+            .birthday-highlight {
+                padding: 60px 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .content {
+                padding: 40px 16px 80px;
+            }
+
+            .hero-title {
+                font-size: 2.4rem;
+            }
+        }
+
+        /* ====== REDUCCIÓN DE MOVIMIENTO ====== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .text-block {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fondo con orbes de luz -->
+    <div class="bg-glow">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- Partículas flotantes -->
+    <canvas class="particles-canvas" id="particlesCanvas"></canvas>
+
+    <!-- Contenedor de confeti -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <!-- Contenido principal -->
+    <div class="content">
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                Un día especial
+            </div>
+            <h1 class="hero-title">
+                Feliz
+                <span class="line-italic">Cumpleaños</span>
+            </h1>
+            <p class="hero-subtitle">
+                Hay días que merecen una pequeña pausa. Hoy es uno de esos días.
+            </p>
+            <div class="scroll-indicator">
+                <span>Descubre</span>
+                <div class="scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- SEPARADOR -->
+        <div class="separator text-block">
+            <div class="line"></div>
+            <div class="diamond"></div>
+            <div class="line"></div>
+        </div>
+
+        <!-- BLOQUE 1 -->
+        <div class="text-block">
+            <p>Hay días que pasan sin hacer demasiado ruido.</p>
+            <p>Llegan, transcurren y se van, mezclándose con todos los demás en el calendario.</p>
+            <p class="highlight">Pero, de vez en cuando, aparece uno que merece una pequeña pausa.</p>
+            <p class="highlight">Hoy es uno de esos días.</p>
+        </div>
+
+        <!-- SEPARADOR -->
+        <div class="separator text-block">
+            <div class="line"></div>
+            <div class="diamond"></div>
+            <div class="line"></div>
+        </div>
+
+        <!-- BLOQUE 2 -->
+        <div class="text-block">
+            <p>Porque hace algún tiempo comenzó una historia, y desde entonces han pasado momentos, lugares, personas, risas, cambios y un montón de cosas que hicieron que el tiempo siguiera avanzando.</p>
+            <p class="highlight">Y aquí estamos, un año más adelante.</p>
+        </div>
+
+        <!-- SEPARADOR -->
+        <div class="separator text-block">
+            <div class="line"></div>
+            <div class="diamond"></div>
+            <div class="line"></div>
+        </div>
+
+        <!-- BLOQUE 3 -->
+        <div class="text-block">
+            <p>No hace falta decir demasiado. A veces basta con reconocer que hay fechas que vale la pena recordar, celebrar y disfrutar como corresponde.</p>
+        </div>
+
+        <!-- SEPARADOR -->
+        <div class="separator text-block">
+            <div class="line"></div>
+            <div class="diamond"></div>
+            <div class="line"></div>
+        </div>
+
+        <!-- BLOQUE 4 -->
+        <div class="text-block">
+            <p>Así que, por hoy, deja que el calendario haga su trabajo, que el pastel tenga su momento, que las velas se enciendan y que el día se disfrute sin demasiadas complicaciones.</p>
+        </div>
+
+        <!-- SEPARADOR -->
+        <div class="separator text-block">
+            <div class="line"></div>
+            <div class="diamond"></div>
+            <div class="line"></div>
+        </div>
+
+        <!-- DESTACADO CUMPLEAÑOS -->
+        <div class="birthday-highlight text-block">
+            <div class="birthday-main-text">Feliz cumpleaños.</div>
+            <div class="birthday-emoji">🎂</div>
+        </div>
+
+        <!-- SEPARADOR -->
+        <div class="separator text-block">
+            <div class="line"></div>
+            <div class="diamond"></div>
+            <div class="line"></div>
+        </div>
+
+        <!-- BLOQUE 5 - Deseos -->
+        <div class="text-block">
+            <p class="accent">Que este nuevo año traiga...</p>
+            <ul class="list-stanzas">
+                <li>historias que todavía no existen,</li>
+                <li>lugares que todavía no conoces,</li>
+                <li>momentos que todavía no imaginas</li>
+                <li>y suficientes razones para mirar atrás algún día y pensar:</li>
+            </ul>
+        </div>
+
+        <!-- CITA -->
+        <div class="final-quote text-block">
+            <blockquote>Sí, fue un buen año.</blockquote>
+        </div>
+
+        <!-- SEPARADOR -->
+        <div class="separator text-block">
+            <div class="line"></div>
+            <div class="diamond"></div>
+            <div class="line"></div>
+        </div>
+
+        <!-- CIERRE -->
+        <div class="text-block">
+            <p class="muted">Y ahora sí, continúa con tu día.</p>
+        </div>
+
+        <div class="final-closing text-block">
+            <p>Lo mejor de esta nueva página todavía está por escribirse.</p>
+            <p><span class="spark">✦</span></p>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-line"></div>
+    <footer>
+        Hecho con <span class="heart">♥</span> para un día que merece ser recordado
+    </footer>
+
+    <!-- Botón de replay -->
+    <button class="replay-btn" id="replayBtn" title="Reproducir confeti">✨</button>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">🎉 ¡Confeti lanzado!</div>
+
+    <script>
+        // ====== PARTÍCULAS FLOTANTES ======
+        const canvas = document.getElementById('particlesCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.speedY = (Math.random() - 0.5) * 0.3;
+                this.opacity = Math.random() * 0.3 + 0.05;
+                this.golden = Math.random() > 0.6;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                if (this.golden) {
+                    ctx.fillStyle = `rgba(212, 168, 83, ${this.opacity})`;
+                } else {
+                    ctx.fillStyle = `rgba(168, 162, 158, ${this.opacity * 0.5})`;
+                }
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 60; i++) {
+            particles.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ====== SCROLL REVEAL ======
+        const textBlocks = document.querySelectorAll('.text-block');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Lanzar confeti cuando aparezca "Feliz cumpleaños"
+                    if (entry.target.classList.contains('birthday-highlight')) {
+                        setTimeout(launchConfetti, 400);
+                    }
+                }
+            });
+        }, {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        textBlocks.forEach(block => observer.observe(block));
+
+        // ====== CONFETI ======
+        const confettiContainer = document.getElementById('confettiContainer');
+        const confettiColors = ['#d4a853', '#e8c97a', '#c2956a', '#f5f5f4', '#a8a29e', '#8b6914', '#fff1d0'];
+
+        function launchConfetti() {
+            const pieceCount = 80;
+            for (let i = 0; i < pieceCount; i++) {
+                const piece = document.createElement('div');
+                piece.classList.add('confetti-piece');
+                const color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                const left = Math.random() * 100;
+                const delay = Math.random() * 1.5;
+                const duration = Math.random() * 2 + 2.5;
+                const rotation = Math.random() * 720 - 360;
+                const size = Math.random() * 6 + 4;
+                const shape = Math.random() > 0.5 ? '50%' : '2px';
+
+                piece.style.cssText = `
+                    left: ${left}%;
+                    width: ${size}px;
+                    height: ${size}px;
+                    background: ${color};
+                    border-radius: ${shape};
+                    animation: confettiFall ${duration}s ease-out ${delay}s forwards;
+                    --rotation: ${rotation}deg;
+                    --drift: ${(Math.random() - 0.5) * 200}px;
+                `;
+                confettiContainer.appendChild(piece);
+                setTimeout(() => piece.remove(), (duration + delay) * 1000 + 200);
+            }
+        }
+
+        // Inyectar keyframes de confeti dinámicamente
+        const confettiStyle = document.createElement('style');
+        confettiStyle.textContent = `
+            @keyframes confettiFall {
+                0% { top: -10px; opacity: 1; transform: translateX(0) rotate(0deg); }
+                100% { top: 110vh; opacity: 0; transform: translateX(var(--drift)) rotate(var(--rotation)); }
+            }
+        `;
+        document.head.appendChild(confettiStyle);
+
+        // ====== BOTÓN REPLAY ======
+        const replayBtn = document.getElementById('replayBtn');
+        const toast = document.getElementById('toast');
+        let toastTimeout;
+
+        replayBtn.addEventListener('click', () => {
+            launchConfetti();
+            showToast();
+        });
+
+        function showToast() {
+            clearTimeout(toastTimeout);
+            toast.classList.add('show');
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+
+        // ====== CONFETI INICIAL AL CARGAR ======
+        window.addEventListener('load', () => {
+            setTimeout(launchConfetti, 1800);
+        });
+    </script>
+</body>
+</html>
